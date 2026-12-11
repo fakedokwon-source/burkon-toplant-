@@ -1,0 +1,2 @@
+import {authPassword,newSession,error,json} from '@/lib/core';
+export async function POST(req:Request){try{const body=await req.json();if(!authPassword(String(body.password||'')))return error('Şifre hatalı.',401);const r=Response.json({success:true});r.headers.set('Set-Cookie',`burkon_admin=${newSession()}; HttpOnly; SameSite=Strict; Path=/; Max-Age=43200${process.env.NODE_ENV==='production'?'; Secure':''}`);return r}catch{return error('Giriş başarısız.',400)}}
