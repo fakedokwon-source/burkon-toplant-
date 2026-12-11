@@ -1,0 +1,1 @@
+export async function POST(){const r=Response.json({success:true});r.headers.set('Set-Cookie','burkon_admin=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0');return r}
