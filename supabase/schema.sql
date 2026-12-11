@@ -1,0 +1,9 @@
+create extension if not exists pgcrypto;
+create table if not exists public.meetings(id uuid primary key default gen_random_uuid(),title text not null,starts_at timestamptz not null,is_open boolean not null default true,feedback_open boolean not null default true,created_at timestamptz not null default now());
+create table if not exists public.members(id uuid primary key default gen_random_uuid(),first_name text not null,last_name text not null,phone text not null unique,first_seen timestamptz not null default now(),updated_at timestamptz not null default now());
+create table if not exists public.attendance(id uuid primary key default gen_random_uuid(),meeting_id uuid not null references public.meetings(id) on delete cascade,member_id uuid not null references public.members(id) on delete cascade,created_at timestamptz not null default now(),consent_version text not null,unique(meeting_id,member_id));
+create table if not exists public.feedback(id uuid primary key default gen_random_uuid(),meeting_id uuid not null references public.meetings(id) on delete cascade,rating smallint not null check(rating between 1 and 5),areas text[] not null default '{}',suggestion text not null default '',created_at timestamptz not null default now());
+create index if not exists attendance_member_idx on public.attendance(member_id);
+create index if not exists attendance_meeting_idx on public.attendance(meeting_id);
+alter table public.meetings enable row level security;alter table public.members enable row level security;alter table public.attendance enable row level security;alter table public.feedback enable row level security;
+revoke all on public.meetings,public.members,public.attendance,public.feedback from anon,authenticated;
