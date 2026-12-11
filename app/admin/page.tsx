@@ -1,1 +1,1 @@
-import BrandLogos from '@/app/brand-logos';import Panel from './panel';export const dynamic='force-dynamic';export default function Page(){return <><header className="top"><BrandLogos/><b>BURKON</b><small>GENÇLİK KOLLARI</small></header><main className="container"><Panel/></main></>}
+import Panel from './panel';export const dynamic='force-dynamic';export default function Page(){return <><header className="top"><b>BURKON</b><small>GENÇLİK KOLLARI</small></header><main className="container"><Panel/></main></>}
